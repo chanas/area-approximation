@@ -1,0 +1,14 @@
+• The Annotation Plugin: Instead of trying to inject standard bar chart data
+(which is rigid and forces shared categorical indices), the
+chartjs-plugin-annotation allows you to explicitly map box boundaries (xMin,
+xMax, yMin, yMax) directly to your chart's coordinate grid.
+
+• Mathematical Mapping: The function computes \(\Delta x = \frac{b-a}{n}\)
+dynamically. For a Left Riemann Sum, the height is evaluated at xLeft. If you
+want a Right Riemann Sum, change const yVal = f(xLeft); to const yVal =
+f(xRight);.
+
+• Performance (update('none')): Passing the 'none' update mode tells Chart.js to
+recalculate and redraw the frame instantly without running complex animations
+every single time the slider moves a pixel. This ensures the slider feels snappy
+and fluid even with 50 rectangles.
