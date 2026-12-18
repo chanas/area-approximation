@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riemann Sum Slider with Chart.js</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+                rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+                crossorigin="anonymous">
+
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" 
+                integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+                integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+                crossorigin="anonymous"></script>
+    <!-- Include Chart.js and the Annotation Plugin -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" 
+                integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" 
+                crossorigin="anonymous"></script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" 
+                integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" 
+                crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.7.2/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation"></script>
+    <script type="module" src="js/lram.js" defer></script>
+    <script type="module" src="js/rram.js" defer></script>
+    <script type="module" src="js/mram.js" defer></script>
+    <script type="module" src="js/trapezoids.js" defer></script>
+</head>
+<body>
+
+    <h2 id="title">Interactive Riemann Sum Visualization</h2>
+    <!--f(x) = 0.5x^3 - 1.5x^2 + 6-->
+    <p id="function">Function: \( f(x) = 0.5x^3 - 1.5x^2 + 6 \) on the interval \([0, 4]\)</p>
+
+    <div class="controls">
+        <label for="rectSlider">Number of Rectangles (n):</label>
+        <input type="range" id="rectSlider" min="2" max="50" value="10">
+        <span id="rectValue">10</span>
+    </div>
+
+    <div class="container-sm px-0">
+      <!-- row-cols-1: stacked on mobile | row-cols-md-2: 2 equal columns on medium screens and up -->
+      <!-- g-4: adds horizontal and vertical spacing between cards -->
+      <div class="row row-cols-1 row-cols-md-2 g-1 card-row">
+        <!-- Card 1 (Left Rectangle Sum) -->
+        <div class="col">
+          <div class="card h-100 rounded-0">
+            <div class="card-body">
+              <h5 class="card-title">Left Rectangle Approximation</h5>
+              <div class="chart-container" style="position: relative; width: 100%; height: 300px;">
+              <canvas id="leftEndpointRectangles"></canvas>  
+              </div>
+            <div class="div area" id="totalAreaLRAM"></div>  
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 (Right Rectangle SUm) -->
+        <div class="col">
+          <div class="card h-100 rounded-0">
+            <div class="card-body">
+              <h5 class="card-title">Right Rectangle Approximation</h5>
+              <div class="chart-container" style="position: relative; width: 100%; height: 300px;">
+              <canvas id="rightEndpointRectangles"></canvas>
+              </div>
+            <div class="div area" id="totalAreaRRAM"></div>  
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 (Midpoint Approximation) -->
+        <div class="col">
+          <div class="card h-100 rounded-0">
+            <div class="card-body">
+              <h5 class="card-title">Midpoint Approximation</h5>
+              <div class="chart-container" style="position: relative; width: 100%; height: 300px;">
+              <canvas id="midpointRectangles"></canvas>
+              </div>
+            <div class="div area" id="totalAreaMRAM"></div>  
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 (Trapezoid) -->
+        <div class="col">
+          <div class="card h-100 rounded-0">
+            <div class="card-body">
+              <h5 class="card-title">Trapezoid Approximation</h5>
+              <div class="chart-container" style="position: relative; width: 100%; height: 300px;">
+              <canvas id="trapezoids"></canvas>
+              </div>
+            <div class="div area" id="totalAreaTrapezoids"></div>
+            </div>
+          </div>
+        </div>
+
+     
+      </div>
+    </div>
+
+
+    <!--
+    
+    
+
+    <div class="container" style="position: relative; height:40vh; width:100%">
+        
+    </div>
+
+    <div class="container" style="position: relative; height:40vh; width:100%">
+        
+    </div>
+    -->
+
+</body>
+</html>

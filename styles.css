@@ -1,15 +1,41 @@
+.area{color: rgba(247, 165, 78)
+}
+
 body {
-            font-family: sans-serif;
-            max-width: 800px;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
-        .controls {
-            margin: 20px 0;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        input[type="range"] {
-            width: 300px;
-        }
+    font-family: sans-serif;
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 20px;
+    background-color: #1B3C53;
+    
+}
+
+
+.card-body{
+    background-color: #234C6A;
+}
+
+.card-title{color: rgba(247, 165, 78)
+}
+
+.controls {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color:#D2C1B6;
+}
+
+input[type="range"] {
+    width: 300px;
+    accent-color: #D2C1B6; /* Changes the thumb and filled track color */
+}
+
+#title{
+    color:#D2C1B6;
+}
+
+#function{
+    color:#D2C1B6;
+    font-size: 24px;
+}

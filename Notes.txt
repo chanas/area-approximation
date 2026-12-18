@@ -12,3 +12,9 @@ f(xRight);.
 recalculate and redraw the frame instantly without running complex animations
 every single time the slider moves a pixel. This ensures the slider feels snappy
 and fluid even with 50 rectangles.
+
+Dark theme color pallete:
+#1B3C53
+#234C6A
+#456882
+#D2C1B6
