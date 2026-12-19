@@ -20,6 +20,7 @@ for (let i = 0; i <= steps; i++) {         // Increment the loop using integer v
 function defineRectangles(n) {
     const annotations = {}; // Annotations for Chart.js plugin that will draw rectangles
     const dx = (b - a) / n; // Width of reach rectangle
+    const midpoint = (a + b) / 2    // Determine midpoint of graph for location of rectangle's area label
     let totalArea = 0;      // Total area under curve
 
     for (let i = 0; i < n; i++) {
@@ -30,6 +31,10 @@ function defineRectangles(n) {
         console.log(`Right y-value: ${yVal}`)
         const area = dx * yVal;     // Calculate area of rectangle  (Area = Base x Height)
         totalArea = totalArea + area;   // Keep a running sum of the total area
+
+        const xCenter = (xLeft + xRight) / 2;    // Determine center of rectangle base side
+        const isLeftHalf = xCenter < midpoint;   // Is the selected rectangle on the left or right side of graph
+        const xOffset = isLeftHalf ? 50 : -50    // Move the label to the left or right to make it easily readable
 
         // Create an annotation object for each rectangle and add it to the annotations object.
         // The annotations object will be returned once all individual rectangle annotations are 
@@ -42,7 +47,36 @@ function defineRectangles(n) {
             yMax: yVal,
             backgroundColor: 'rgba(208, 142, 97, 0.4)', //'rgba(54, 162, 235, 0.3)',
             borderColor: 'rgba(210, 193, 182, 1)', //'rgba(54, 162, 235, 1)',
-            borderWidth: 1
+            borderWidth: 1,
+            label:{
+                display: true,                  // Labels are always shown (originally transparent)
+                                                //   the color will be switched to black on hover
+                content: `Area: ${area.toFixed(2)}`,       // Display area of rectangle
+                position: {
+                    x: 'center',
+                    y: 'start'
+                },
+                yAdjust: -40,                   // Push above the box's top edge (negative values = up)
+                xAdjust: xOffset,               // Offset the label left or right depending on location on chart
+                color: 'transparent',
+                font: {
+                    size: 16,
+                    weight: 'bold'
+
+                }
+            },
+            enter({ chart }) {
+                const box = chart.options.plugins.annotation.annotations[`rect${i}`];
+                box.backgroundColor = 'rgba(208, 142, 97, 0.7)';
+                box.label.color = '#D2C1B6'; // Reveal text
+                chart.update('none');
+            },
+            leave({ chart }) {
+                const box = chart.options.plugins.annotation.annotations[`rect${i}`];
+                box.backgroundColor = 'rgba(208, 142, 97, 0.4)';
+                box.label.color = 'transparent'; // Hide text again
+                chart.update('none');
+            }
         };
     }
     return {annotations, totalArea};    

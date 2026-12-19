@@ -43,7 +43,18 @@ function defineRectangles(n) {
             yMax: yVal,
             backgroundColor: 'rgba(208, 142, 97, 0.4)', //'rgba(54, 162, 235, 0.3)',
             borderColor: 'rgba(210, 193, 182, 1)', //'rgba(54, 162, 235, 1)',
-            borderWidth: 1
+            borderWidth: 1,
+            label:{
+                display: true,
+                content: `Area: ${area}`,       // Display area of rectangle
+                position: 'center',
+                color: '#000000',
+                font: {
+                    size: 14,
+                    weight: bold
+
+                }
+            }
         };
     }
     return {annotations, totalArea};    
