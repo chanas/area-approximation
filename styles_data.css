@@ -6,7 +6,7 @@ body {
     max-width: 1000px;
     margin: 20px auto;
     padding: 0 20px;
-    background-color: #1B3C53;
+    background-color: #98a0a6;
     
 }
 
@@ -17,6 +17,11 @@ body {
 
 .card-title{color: rgba(247, 165, 78)
 }
+
+.container{
+    background-color: #929ba2;
+}
+
 
 .controls {
     margin: 20px 0;

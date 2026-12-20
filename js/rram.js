@@ -20,7 +20,7 @@ for (let i = 0; i <= steps; i++) {         // Increment the loop using integer v
 function defineRectangles(n) {
     const annotations = {}; // Annotations for Chart.js plugin that will draw rectangles
     const dx = (b - a) / n; // Width of reach rectangle
-    const midpoint = (a + b) / 2    // Determine midpoint of graph for location of rectangle's area label
+    const midpoint = (a + b) / 2    // Calculate the chart's midpoint to determine how to offset the label
     let totalArea = 0;      // Total area under curve
 
     for (let i = 0; i < n; i++) {

@@ -3,10 +3,8 @@
 
 body {
     font-family: sans-serif;
-    max-width: 1000px;
-    margin: 20px auto;
-    padding: 0 20px;
-    background-color: #1B3C53;
+    margin: 0;
+    background-color: #324A5B; /* Gray fills the entire screen */
     
 }
 
@@ -16,6 +14,14 @@ body {
 }
 
 .card-title{color: rgba(247, 165, 78)
+}
+
+.main-wrapper {
+    background-color: #1B3C53; /* Dark blue content box */
+    max-width: 1200px;          
+    min-height: 100vh;
+    margin: 0 auto;             /* Centers the box with 0 margin top & bottom & equal margins left and right */
+    padding: 20px;              
 }
 
 .controls {
@@ -38,4 +44,36 @@ input[type="range"] {
 #function{
     color:#D2C1B6;
     font-size: 24px;
+}
+
+.sticky-header{
+    background-color: #1B3C53;
+    padding: 10px 15px;
+}
+
+@media (max-width: 768px) {
+  .sticky-header {
+    position: -webkit-sticky; /* Older iOS Safari */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Optional: compact spacing so it doesn't hog the screen */
+  #title {
+    font-size: 1.1rem;
+    margin: 0 0 4px 0;
+  }
+
+  #function {
+    font-size: 0.9rem;
+    margin: 0 0 8px 0;
+  }
+
+  .controls {
+    flex-wrap: wrap; /* Prevents the slider from overflowing narrow screens */
+    gap: 6px;
+  }
 }
