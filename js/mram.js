@@ -84,7 +84,7 @@ function defineRectangles(n) {
 }
 
 // Create the chart
-const { annotations, totalArea } = defineRectangles(10);    // Unpack and assign default annotation values
+const { annotations, totalArea } = defineRectangles(2);    // Unpack and assign default annotation values
                                                             //    when the page is loaded
 
 const ctx = document.getElementById('midpointRectangles').getContext('2d');

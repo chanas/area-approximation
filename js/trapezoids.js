@@ -103,7 +103,7 @@ const trapezoidHoverPlugin = {
 };
 
 // Create the chart
-const { trapezoidDatasets, totalArea } = defineTrapezoids(10);    // Unpack and assign default annotation values
+const { trapezoidDatasets, totalArea } = defineTrapezoids(2);    // Unpack and assign default annotation values
                                                             //    when the page is loaded
 
 const ctx = document.getElementById('trapezoids').getContext('2d');
