@@ -133,13 +133,13 @@ const rightEndpointRectangles = new Chart(ctx, {
             }
         },
         plugins: {
-            // Inject rectangles from defineRectangles() to be displayed 
+            // Insert rectangles from defineRectangles() to be displayed 
             annotation: {
                 annotations: annotations
             },
             legend: {
                 labels: {
-                    color: '#D2C1B6' // <-- Changes the "f(x) = x²" text color
+                    color: '#D2C1B6' // Sets function's text color
                 }
             }
         }

@@ -35,9 +35,8 @@ function defineRectangles(n) {
         const isLeftHalf = xCenter < midpoint;   // Is the selected rectangle on the left or right side of graph
         const xOffset = isLeftHalf ? 50 : -50    // Move the label to the left or right to make it easily readable
 
-        // Create an annotation object for each rectangle and add it to the annotations object.
-        // The annotations object will be returned once all individual rectangle annotations are 
-        //      created so that Chart.js can display them.
+        // Ccreate an annotation object for each rectangle and add them to the annotations{} object that will be returned
+        //   and used when the chart is generated.
         annotations[`rect${i}`] = {
             type: 'box',
             xMin: xLeft,
@@ -115,7 +114,7 @@ const leftEndpointRectangles = new Chart(ctx, {
                     color: 'rgba(215, 204, 198, 0.2)'
                 },
                 min: a,     // Start of interval
-                max: b,      // End of interval
+                max: b,     // End of interval
                 ticks: {
                     color: '#D2C1B6'
                 }
@@ -132,13 +131,13 @@ const leftEndpointRectangles = new Chart(ctx, {
             }
         },
         plugins: {
-            // Inject rectangles from defineRectangles() to be displayed 
+            // Insert rectangles from defineRectangles() to be displayed  
             annotation: {
                 annotations: annotations
             },
             legend: {
                 labels: {
-                    color: '#D2C1B6' // <-- Changes the "f(x) = x²" text color
+                    color: '#D2C1B6' // Sets function's text color
                 }
             }
         }
